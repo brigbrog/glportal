@@ -38,8 +38,8 @@ void TriangleWindow::initialize()
 
 	m_program = new QOpenGLShaderProgram(this);
 
-	const char * vertexShaderSource = "./triangleVertex.glsl";
-	const char * fragmentShaderSource = "./triangleFragment.glsl";
+	const char * vertexShaderSource = "./baseVertex.glsl";
+	const char * fragmentShaderSource = "./baseFragment.glsl";
 	// add from file instead of source code
 	m_program->addShaderFromSourceFile(QOpenGLShader::Vertex, vertexShaderSource); 
 	m_program->addShaderFromSourceFile(QOpenGLShader::Fragment, fragmentShaderSource); 

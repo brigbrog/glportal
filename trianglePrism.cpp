@@ -52,8 +52,8 @@ void TrianglePrism::initialize()
 
 	m_program = new QOpenGLShaderProgram(this);
 
-	const char * vertexShaderSource = "./triangleVertex.glsl";
-	const char * fragmentShaderSource = "./triangleFragment.glsl";
+	const char * vertexShaderSource = "./baseVertex.glsl";
+	const char * fragmentShaderSource = "./baseFragment.glsl";
 	// add from file instead of source code
 	m_program->addShaderFromSourceFile(QOpenGLShader::Vertex, vertexShaderSource); 
 	m_program->addShaderFromSourceFile(QOpenGLShader::Fragment, fragmentShaderSource); 
@@ -72,7 +72,7 @@ void TrianglePrism::render()
 	QMatrix4x4 matrix; 
 
 	const float aspect = float(width()) / float(qMax(1, height()));
-	matrix.perspective(50.0f, aspect, 0.1f, 100.0f);
+	matrix.perspective(20.0f, aspect, 0.1f, 100.0f);
 	matrix.translate(0.0f, 0.0f, -5.0f);
 	matrix.rotate(100.0f * m_frame / screen()->refreshRate() * 0.25f, 0.0f, 1.0f, 0.0f);
 
