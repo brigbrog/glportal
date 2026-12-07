@@ -34,7 +34,14 @@ qt_standard_project_setup()
 qt_add_executable(glportal
 	mainWindow.cpp
 	mainWindow.h
-)
+	
+	triangleWindow.cpp
+	triangleWindow.h
+
+	trianglePrism.cpp
+	trianglePrism.h
+	)
+
 
 target_link_libraries(glportal PRIVATE
 	Qt6::Gui
