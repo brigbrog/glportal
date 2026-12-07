@@ -1,4 +1,4 @@
-// Hello window
+// Base Class for initializing the GLPortal Main Window
 
 #include "mainWindow.h"
 #include "triangleWindow.h"
@@ -21,17 +21,13 @@
 
 
 
-OpenGLWindow::OpenGLWindow(QWindow *parent)
-	: QWindow(parent)
-		// The window's surface tpye must be set to QSurface::OpenGLSurface to 
-		// indicate that the window is to be used for OpenGL rendering and not for 
-		// rendering raster content with QPainter using a QBackingStore
+OpenGLWindow::~OpenGLWindow() = default;
+
+
+OpenGLWindow::OpenGLWindow(QWindow *parent) : QWindow(parent)
 {
 	setSurfaceType(QWindow::OpenGLSurface);
 }
-
-
-OpenGLWindow::~OpenGLWindow() = default;
 
 
 void OpenGLWindow::render(QPainter *painter)
@@ -51,8 +47,9 @@ void OpenGLWindow::initialize()
 void OpenGLWindow::render()
 	// initializes the QOpenGLPaintDevice and then calls into render(QPainter*)
 {
-	if (!m_device)
+	if (!m_device) {
 		m_device = new QOpenGLPaintDevice;
+	} 
 
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
@@ -74,8 +71,9 @@ void OpenGLWindow::renderLater()
 
 void OpenGLWindow::renderNow()
 {
-	if (!isExposed())
+	if (!isExposed()) {
 		return;
+	}
 
 	bool needsInitialize = false;
 
@@ -132,29 +130,5 @@ void OpenGLWindow::setAnimating(bool animating)
 	if (animating)
 		renderLater();
 }
-
-
-
-int main(int argc, char *argv[])
-{
-	QGuiApplication app(argc, argv);
-
-	QSurfaceFormat format;
-	format.setSamples(16);
-
-//	TriangleWindow window;
-	TrianglePrism window;
-	window.setFormat(format);
-	window.resize(1500, 1000);
-	window.show();
-
-	window.setAnimating(true);
-
-	return app.exec();
-}
-
-
-
-
 
 
