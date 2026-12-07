@@ -1,4 +1,10 @@
-**.exe
+
+# mac stuff
 **.DS_Store
+
+# ignore executables
+**.exe
+
+# ignore cmake build
 build/
 
