@@ -74,7 +74,7 @@ void TrianglePrism::render()
 	const float aspect = float(width()) / float(qMax(1, height()));
 	matrix.perspective(20.0f, aspect, 0.1f, 100.0f);
 	matrix.translate(0.0f, 0.0f, -5.0f);
-	matrix.rotate(100.0f * m_frame / screen()->refreshRate() * 0.25f, 0.0f, 1.0f, 0.0f);
+	matrix.rotate(100.0f * m_frame / screen()->refreshRate() * 0.25f, 1.0f, 1.0f, 1.0f);
 
 	m_program->setUniformValue(m_matrixUniform, matrix);
 

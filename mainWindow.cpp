@@ -124,6 +124,7 @@ void OpenGLWindow::exposeEvent(QExposeEvent *event)
 
 
 void OpenGLWindow::setAnimating(bool animating)
+// Should use key events for camera rotation control
 {
 	m_animating = animating;
 
